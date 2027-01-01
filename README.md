@@ -6,7 +6,7 @@ When an AI agent asks a shop owner to approve a change, can they see what it cou
 
 This is a prototype with a made-up shop. It isn't connected to a real store, payment provider or customer data. I built it with Claude Code from a [written specification](SPEC.md), and [DECISIONS.md](DECISIONS.md) records the choices made along the way.
 
-**Video:** [51 seconds, no sound](demo/video.mp4). It is made from pictures of the real page. The agent's requests are scripted. The rules and results are real.
+**Video:** [51 seconds, no sound](https://alibajwa49.github.io/preflight/). It is made from pictures of the real page. The agent's requests are scripted. The rules and results are real.
 
 ## Run it
 

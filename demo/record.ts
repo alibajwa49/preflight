@@ -272,7 +272,7 @@ try {
   }));
   frames.forEach((_, i) => { if (!drawn.includes(i)) copyFileSync(name(i - 1), name(i)); });
 
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(folder, "f%05d.jpg"), "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(folder, "f%05d.jpg"), "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]);
   console.log(`Saved ${out}: ${Math.round(length)} seconds, ${pictures.length} pictures of the page.`);
 } finally {
   await browser.close();

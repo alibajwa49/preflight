@@ -1,0 +1,190 @@
+/*
+ * Set like a carbon-copy order pad. The colour of a sheet says what happened to
+ * it: yellow waits for you, pink was blocked, green ran, grey is out of date.
+ * Everything is printed in one blue form ink, and money uses price-sign numerals.
+ */
+@font-face { font-family: "National Park"; font-weight: 400; font-display: swap; src: url("./fonts/NationalPark-Regular.woff2") format("woff2"); }
+@font-face { font-family: "National Park"; font-weight: 700; font-display: swap; src: url("./fonts/NationalPark-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders"; font-weight: 700; font-display: swap; src: url("./fonts/BigShoulders-Bold.woff2") format("woff2"); }
+
+:root {
+  --desk: #d5dbe9;
+  --pad: #fbfcff;
+  --ink: #1b2063;
+  --ink-soft: #464b80;
+  --ink-lift: #2f369a;
+  --rule: #1b20634d;
+  --yellow: #ffe88f;
+  --yellow-deep: #ffcd38;
+  --pink: #ffd9dd;
+  --red: #b81f3a;
+  --green: #d5f0dd;
+  --green-deep: #17683f;
+  --grey: #e8ebf3;
+  --text: "National Park", "Avenir Next", "Segoe UI", sans-serif;
+  --price: "Big Shoulders", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font: 400 1.0625rem/1.5 var(--text);
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--desk);
+  accent-color: var(--ink);
+}
+::selection { background: var(--ink); color: var(--pad); }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow-x: clip; }
+/* Keeps a focused control clear of the buttons that stay at the bottom. */
+html { scroll-padding-bottom: 6rem; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1 { font: 700 2rem/1 var(--price); }
+h2 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+h3 { font-size: 1.0625rem; line-height: 1.4; }
+.note, .quiet { color: var(--ink-soft); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header { padding: 1rem clamp(1rem, 4vw, 3rem); background: var(--pad); border-bottom: 2px solid var(--ink); }
+
+/* ---- The sheet ---- */
+.card { --sheet: var(--yellow); --strip: var(--yellow-deep); --on-strip: var(--ink); container-type: inline-size; background: var(--sheet); box-shadow: 0 1px 2px #1b206333, 0 12px 28px -14px #1b206366; }
+.card[data-status="blocked"], .card[data-status="failed"] { --sheet: var(--pink); --strip: var(--red); --on-strip: var(--pad); }
+.card[data-status="done"] { --sheet: var(--green); --strip: var(--green-deep); --on-strip: var(--pad); }
+.card[data-status="expired"], .card[data-status="changed"], .card[data-status="rejected"], .card[data-status="undone"] { --sheet: var(--grey); --strip: var(--ink-soft); --on-strip: var(--pad); }
+.status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.625rem clamp(1rem, 4vw, 1.75rem); font-weight: 700; background: var(--strip); color: var(--on-strip); }
+.status .left { font-weight: 400; font-variant-numeric: tabular-nums; }
+.body { display: grid; gap: 1.5rem; padding: 1.375rem clamp(1rem, 4vw, 1.75rem) 1.75rem; }
+.card h2 { font-size: 1.75rem; line-height: 1.2; }
+.card .asks { display: block; margin-bottom: 0.125rem; font-size: 1.0625rem; font-weight: 400; }
+
+/* Money: a ruled form, with the first group set large. */
+.money { border: 2px solid var(--ink); }
+.money section { padding: 0.75rem 1rem; }
+.money section + section { border-top: 2px solid var(--ink); }
+.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lines > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; padding: 0.125rem 0; }
+.lines .amount { font: 700 1.625rem/1.2 var(--price); }
+.lines .note { grid-column: 1 / -1; text-align: right; }
+.split { display: block; margin: 0.625rem 0 0.375rem; border: 2px solid var(--ink); }
+.split .given { fill: var(--ink); }
+.split .kept { fill: var(--pad); }
+/* The key to the bar: a filled square and an empty one. */
+.split + .lines dt::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; border: 2px solid var(--ink); background: var(--pad); }
+.split + .lines > div:first-child dt::before { background: var(--ink); }
+
+.watch { padding: 0.875rem 1rem; background: var(--pad); }
+.watch h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+.watch li, .why li { list-style: disc; margin-left: 1.25rem; overflow-wrap: anywhere; }
+
+summary { width: fit-content; min-height: 1.75rem; cursor: pointer; font-weight: 700; }
+summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+table { width: 100%; margin-top: 0.25rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.3125rem 0 0.3125rem 1rem; text-align: right; font-weight: 400; vertical-align: baseline; border-top: 1px solid var(--rule); }
+th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+thead th { border-top: 0; color: var(--ink-soft); }
+td:last-child { font-weight: 700; }
+
+.facts > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+.facts > div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--ink-soft); }
+blockquote { overflow-wrap: anywhere; }
+
+/* Stays in view, so nobody has to hunt for the decision. The 2px hides a line of the card that showed below it. */
+.actions { position: sticky; bottom: -2px; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0.875rem clamp(1rem, 4vw, 1.75rem); background: var(--sheet, var(--yellow)); border-top: 2px solid var(--ink); }
+button { font: 700 1.0625rem/1.25 var(--text); min-height: 3rem; padding: 0.625rem 1.25rem; border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); background: transparent; cursor: pointer; overflow-wrap: anywhere; transition: background-color 150ms ease-out, color 150ms ease-out; }
+.primary { background: var(--ink); color: var(--pad); }
+.actions .primary { flex: 1; }
+@media (hover: hover) {
+  .primary:hover { background: var(--ink-lift); }
+  .secondary:hover { background: #1b20631a; }
+}
+button:active { transform: translateY(1px); }
+button[aria-disabled="true"] { border-color: transparent; background: #1b20631f; color: var(--ink-soft); cursor: not-allowed; transform: none; }
+
+/* ---- The merchant page ---- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+.pause { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.pause button { min-height: 2.75rem; padding-block: 0.5rem; }
+.pause[data-paused="true"] p { font-weight: 700; color: var(--red); }
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(0, 25rem);
+  justify-content: center;
+  align-items: start;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 1.75rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+.waiting { display: grid; gap: 1.25rem; }
+.result, .problem { grid-column: 1 / -1; padding: 0.75rem 1.25rem; font-weight: 700; background: var(--ink); color: var(--pad); }
+.result:empty { position: absolute; padding: 0; }
+.problem { background: var(--red); }
+.empty { display: grid; gap: 0.25rem; padding: 2.5rem 1.75rem; border: 2px dashed var(--ink-soft); }
+.loading { display: grid; gap: 1.25rem; max-width: 44rem; }
+body > .loading { margin: 0 auto; padding: 1.75rem 1rem; }
+.blank { height: 26rem; background: var(--grey); }
+.empty p:first-child { font-size: 1.375rem; font-weight: 700; }
+
+/* What already happened: a plain list, so it never competes with the sheet. */
+.recent > ul, .recent > .quiet, .earlier > ul { margin-top: 0.75rem; }
+.earlier { margin-bottom: 2rem; }
+.activity { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: start; gap: 0 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.activity > .why, .activity > .secondary { grid-column: 1 / -1; }
+.activity > .why, .activity > .secondary { margin: 0.375rem 0; }
+.activity > p:not(.what) { justify-self: end; }
+/* The time and the "Full request" link share the last line. */
+.activity > .when { grid-area: 9 / 2; }
+.activity > details { grid-area: 9 / 1 / auto / -1; justify-self: stretch; }
+.what { line-height: 1.35; font-weight: 700; }
+.mark { display: inline-block; padding: 0 0.5rem; background: var(--grey); }
+.mark[data-status="done"] { background: var(--green); color: var(--green-deep); }
+.mark[data-status="waiting"], .mark[data-status="again"] { background: var(--yellow-deep); }
+.mark[data-status="blocked"], .mark[data-status="failed"] { background: var(--red); color: var(--pad); }
+.activity > details summary { font-weight: 400; }
+.activity .card { margin-top: 0.5rem; }
+.activity .card h2 { font-size: 1.375rem; }
+.activity .secondary { min-height: 2.75rem; padding-block: 0.5rem; }
+
+/* ---- Samples, check B and signed out ---- */
+.page { display: grid; grid-template-columns: 13rem minmax(0, 44rem); gap: 2rem clamp(1.5rem, 5vw, 4rem); padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+nav a { display: block; padding: 0.375rem 0.75rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav a[aria-current] { background: var(--ink); color: var(--pad); }
+.answered { display: grid; justify-items: start; gap: 1rem; }
+.answered p { font-size: 1.25rem; font-weight: 700; }
+.check { max-width: 50rem; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; display: grid; gap: 1.25rem; }
+.check .actions { padding-inline: 0; position: static; border-top: 0; }
+.check .card > .actions { padding-inline: clamp(1rem, 4vw, 1.75rem); border-top: 2px solid var(--ink); }
+.signed-out { max-width: 34rem; margin: 18vh auto; padding: 2rem 1.75rem 2.25rem; display: grid; gap: 0.75rem; background: var(--yellow); }
+.signed-out h1 { font-size: 2.75rem; }
+
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+
+/* When the card itself is wide enough, the first group becomes two large boxes. */
+@container (min-width: 560px) {
+  .money section:first-child { padding: 0.75rem 0 0; }
+  .money section:first-child h3, .money section:first-child .split { margin-inline: 1rem; }
+  .money section:first-child .split { width: calc(100% - 2rem); }
+  .money section:first-child .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.625rem; border-top: 1px solid var(--rule); }
+  .money section:first-child .lines > div { display: flex; flex-direction: column; gap: 0; padding: 0.625rem 1rem 0.75rem; }
+  .money section:first-child .lines > div:nth-child(even) { border-left: 1px solid var(--rule); }
+  .money section:first-child .lines > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .money section:first-child .amount { font-size: 3.5rem; line-height: 1.05; }
+  .money section:first-child .note { text-align: left; }
+}
+@media (max-width: 64rem) {
+  .board { grid-template-columns: minmax(0, 44rem); }
+}
+@media (max-width: 52rem) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+}
+@media (max-width: 34rem) {
+  .card h2 { font-size: 1.5rem; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* A new sheet slides onto the desk. The blank sheet fades while loading. */
+@media (prefers-reduced-motion: no-preference) {
+  .blank { animation: wait 1.2s ease-in-out infinite alternate; }
+  @keyframes wait { to { opacity: 0.55; } }
+  .waiting > .card { animation: arrive 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes arrive { from { transform: translateY(-14px); } }
+}
